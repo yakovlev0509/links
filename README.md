@@ -1,6 +1,6 @@
 # Artem Yakovlev
 
-**Co-founder & CEO at Sky-High · Indie iOS developer** — [@OldButGold](https://x.com/ArtemYakovlev)
+**Co-founder & CEO at Sky-High · Indie iOS developer**
 
 12 years building mobile apps — at an agency and on my own. I share what actually works: shipping solo, on-device architecture, and the unglamorous parts of building. Products are proof, not the pitch.
 
