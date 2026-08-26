@@ -10,7 +10,7 @@
 - **CaptionMe** — *Live* — On-device automatic subtitles for video; add and style captions in a few taps. [App Store](https://apps.apple.com/us/app/captionme-automatic-subtitles/id1590848394)
 - **PeFi** — *Live* — Offline-first personal finance manager with private iCloud sync. [App Store](https://apps.apple.com/us/app/pefi/id1568881718)
 - **FastRecorder** — *Live* — The fastest way to capture a voice note; start recording right from your Apple Watch. [App Store](https://apps.apple.com/us/app/fastrecorder-audio-recording/id1070536572)
-- **RecMyStory** — *In development* — Record video interviews with loved ones: questions overlay the live camera and become chapter markers. Fully on-device.
+- **RecMyStory** — *Live* — Record video interviews with loved ones: questions overlay the live camera and become chapter markers. Fully on-device. [App Store](https://apps.apple.com/us/app/recmystory/id6775870721)
 
 ## What I build with
 
