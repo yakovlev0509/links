@@ -361,10 +361,76 @@
   .stage3d .demo.has3d .dice { display: none; }
   .stage3d .demo.has3d { min-height: 62px; }
 
+  /* RecMyStory and NoSpoil stages (built by assets/fx.js) */
+  .stage { grid-column: 1 / -1; order: -1; display: grid; gap: 16px; align-items: stretch; }
+  .scene.staged .sceneText .demo { display: none; }
+  .flying { position: fixed; z-index: 40; margin: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; }
+  .em.flying { font-size: 2.1rem; line-height: 1.15; text-align: center; }
+  .panel { padding: 18px 20px; border-radius: 24px; background: color-mix(in srgb, var(--bg) 55%, transparent); border: 1px solid color-mix(in srgb, var(--c) 16%, var(--line)); }
+
+  .stRec { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  .vf { position: relative; height: clamp(240px, 27vw, 330px); border-radius: 24px; overflow: hidden; isolation: isolate; background: #120E0A; color: #fff; cursor: pointer; box-shadow: var(--shadow), 0 0 0 1px color-mix(in srgb, var(--c) 30%, transparent); }
+  .vf::before, .vf::after { content: ''; position: absolute; z-index: -2; border-radius: 50%; filter: blur(34px); animation: drift 9s ease-in-out infinite alternate; }
+  .vf::before { width: 55%; aspect-ratio: 1; left: -8%; top: -30%; background: #F29A52; opacity: .5; }
+  .vf::after { width: 42%; aspect-ratio: 1; right: 2%; bottom: -30%; background: #FFD9A8; opacity: .3; animation-duration: 12s; animation-direction: alternate-reverse; }
+  @keyframes drift { to { transform: translate(14%, 10%) scale(1.15); } }
+  .vfWho { position: absolute; z-index: -1; left: 50%; bottom: 0; height: 92%; filter: blur(5px); opacity: .92; transform: translateX(-50%); transform-origin: 50% 100%; animation: breathe 5s ease-in-out infinite; }
+  @keyframes breathe { 50% { transform: translateX(-50%) scale(1.02); } }
+  .cnr { position: absolute; width: 22px; height: 22px; border: 2px solid rgba(255,255,255,.7); }
+  .cnr.a { left: 12px; top: 12px; border-right: 0; border-bottom: 0; border-radius: 7px 0 0 0; }
+  .cnr.b { right: 12px; top: 12px; border-left: 0; border-bottom: 0; border-radius: 0 7px 0 0; }
+  .cnr.c { left: 12px; bottom: 12px; border-right: 0; border-top: 0; border-radius: 0 0 0 7px; }
+  .cnr.d { right: 12px; bottom: 12px; border-left: 0; border-top: 0; border-radius: 0 0 7px 0; }
+  .vfTop { position: absolute; left: 26px; right: 26px; top: 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .vf .rec { background: rgba(0,0,0,.5); color: #fff; }
+  .saved .vf .rec i { animation: none; background: #7FC79B; }
+  .vfTag { font-family: var(--font-m); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; padding: 6px 11px; border-radius: 99px; background: rgba(0,0,0,.5); white-space: nowrap; }
+  .vfWave { display: flex; align-items: center; gap: 3px; height: 26px; }
+  .vfWave i { width: 3px; height: 100%; border-radius: 2px; background: #fff; opacity: .85; transform: scaleY(.15); animation: wave 1s ease-in-out infinite; animation-delay: calc(var(--n) * -113ms); }
+  .saved .vfWave i { animation-play-state: paused; }
+  .vfQ { position: absolute; left: 26px; right: 26px; bottom: 24px; margin: 0; min-height: 4.1em; padding: 14px 150px 14px 18px; border-radius: 16px; background: rgba(10,8,6,.58); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    display: flex; flex-wrap: wrap; align-content: center; gap: 0 .28em; font-family: var(--font-d); font-variation-settings: 'wdth' 100, 'wght' 560; font-size: clamp(1rem, 1.6vw, 1.22rem); line-height: 1.25; }
+  .vfQ span { display: inline-block; }
+  .vfQ.flying { position: fixed; left: auto; right: auto; bottom: auto; min-height: 0; padding: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; color: var(--text); }
+  .vfNext { position: absolute; right: 38px; bottom: 39px; font: 600 .8rem var(--font-b); color: #1A0F05; background: #F29A52; border: 0; border-radius: 99px; padding: 8px 14px; cursor: pointer; transition: transform .4s var(--spring); }
+  .vfNext:hover { transform: scale(1.07); } .vfNext:active { transform: scale(.94); }
+  .chap { display: flex; flex-direction: column; min-height: 0; }
+  .chapList { list-style: none; margin: 14px 0 0; padding: 0; flex: 1; display: flex; flex-direction: column; gap: 9px; }
+  .chapList li { display: flex; gap: 12px; align-items: baseline; font-size: .9rem; line-height: 1.3; }
+  .chapList b { flex: none; font-family: var(--font-m); font-weight: 500; font-size: .78rem; color: var(--c); font-variant-numeric: tabular-nums; }
+  .chapList:empty::before { content: 'Each question you ask becomes a chapter marker.'; color: var(--dim); font-size: .9rem; }
+  .chapBar { height: 4px; border-radius: 2px; background: var(--line-2); overflow: hidden; margin-top: 14px; }
+  .chapBar i { display: block; height: 100%; background: var(--c); transform-origin: left; transform: scaleX(0); transition: transform .8s var(--ease); }
+
+  .stFood { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
+  .shelfTop { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .items { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  .food { --fc: var(--c); display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; padding: 14px 8px 10px; border-radius: 18px; cursor: pointer; color: inherit; font: inherit;
+    background: color-mix(in srgb, var(--fc) 9%, var(--bg-1)); border: 1px solid color-mix(in srgb, var(--fc) 34%, var(--line)); transition: transform .45s var(--spring), background .5s, border-color .5s; }
+  .food[data-st="soon"] { --fc: #F0A23A; } .food[data-st="now"] { --fc: #F0553A; }
+  .food:hover { transform: translateY(-5px) scale(1.04); }
+  .food .em { font-size: 2.1rem; line-height: 1.15; }
+  .food b { font-weight: 600; font-size: .8rem; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .food .left { font-family: var(--font-m); font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--fc); transition: color .5s; }
+  .fresh { display: block; align-self: stretch; height: 3px; margin-top: 6px; border-radius: 2px; background: var(--line-2); overflow: hidden; }
+  .fresh span { display: block; width: 100%; height: 100%; background: var(--fc); transform-origin: left; transform: scaleX(var(--f, 1)); transition: transform 1.1s var(--ease), background .5s; }
+  .food.urgent .em { animation: wig .45s ease-in-out infinite; }
+  @keyframes wig { 25% { transform: rotate(-9deg); } 75% { transform: rotate(9deg); } }
+  .tally { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+  .pan { display: flex; align-items: center; gap: 13px; min-width: 0; }
+  .pan .em { flex: none; width: 56px; height: 56px; border-radius: 17px; display: grid; place-items: center; font-size: 1.75rem; background: color-mix(in srgb, var(--c) 16%, transparent); }
+  .pan b { display: block; font-weight: 600; font-size: .95rem; }
+  .pan .s { display: block; font-family: var(--font-m); font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--dim); margin-top: 3px; }
+  .nums { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 8px; }
+  .nums b { display: block; font-family: var(--font-d); font-variation-settings: 'wdth' 106, 'wght' 650; font-weight: 400; font-size: 1.7rem; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .nums div:first-child b { color: var(--c); } .nums div:last-child b.bad { color: #F0553A; }
+  .nums span { display: block; margin-top: 7px; font-family: var(--font-m); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+
   @media (max-width: 980px) {
     .heroGrid { grid-template-columns: auto 1fr; }
     .stats { grid-column: 1 / -1; }
     .classics { grid-template-columns: 1fr; }
+    .stRec, .stFood { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 760px) {
     .wrap { padding: 0 18px 70px; } .topIn { padding: 12px 18px; }
@@ -390,6 +456,11 @@
     .shot, .shot.p1, .shot.p2, .shot.p1:hover, .shot.p2:hover { position: relative; flex: none; width: 60%; height: auto; transform: none !important; opacity: 1 !important; filter: none; scroll-snap-align: center; cursor: default; z-index: auto; }
     .post { grid-template-columns: 1fr; gap: 6px; } .post .d { padding-top: 0; } .post .d br { display: none; } .post .go { display: none; }
     .hello { margin-top: 84px; border-radius: 28px; }
+    .stage { padding: 0 22px; }
+    .items { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .shelfTop span:last-child { display: none; }
+    .vf { height: 236px; } .vfTop { left: 22px; right: 22px; } .vfWave { display: none; }
+    .vfQ { left: 20px; right: 20px; bottom: 20px; padding: 12px 14px; } .vfNext { display: none; }
     .stage3d { margin: -14px 0 0; }
     .stage3d .view { height: 236px; }
     .stage3d .hint { left: 22px; top: 10px; }
@@ -455,10 +526,10 @@
     <div class="dockWrap">
       <p class="dockLine fade" style="--d:.7s" id="dockLine"><b>Seven</b> apps live on the App Store — products are proof.</p>
       <nav class="dock" id="dock" aria-label="Apps">
-        <a class="dk" style="--i:0" href="#vetto" data-app="vetto" data-line="Scan it. Know if it’s healthy."><img src="assets/vettoicon.png" alt="" width="120" height="120"><span>Vetto</span></a>
-        <a class="dk" style="--i:1" href="#ur" data-app="ur" data-line="A 4,500-year-old board game, rebuilt for your phone."><img src="assets/uricon.png" alt="" width="120" height="120"><span>Ur</span></a>
+        <a class="dk" style="--i:0" href="#nospoil" data-app="nospoil" data-line="Stop throwing food away."><img src="assets/nospoilicon.png" alt="" width="120" height="120"><span>NoSpoil</span></a>
+        <a class="dk" style="--i:1" href="#vetto" data-app="vetto" data-line="Scan it. Know if it’s healthy."><img src="assets/vettoicon.png" alt="" width="120" height="120"><span>Vetto</span></a>
         <a class="dk" style="--i:2" href="#recmystory" data-app="rec" data-line="Some stories deserve to be remembered."><img src="assets/recmystoryicon.png" alt="" width="120" height="120"><span>RecMyStory</span></a>
-        <a class="dk" style="--i:3" href="#nospoil" data-app="nospoil" data-line="Stop throwing food away."><img src="assets/nospoilicon.png" alt="" width="120" height="120"><span>NoSpoil</span></a>
+        <a class="dk" style="--i:3" href="#ur" data-app="ur" data-line="A 4,500-year-old board game, rebuilt for your phone."><img src="assets/uricon.png" alt="" width="120" height="120"><span>Ur</span></a>
         <a class="dk" style="--i:4" href="#captionme" data-app="captionme" data-line="Automatic subtitles that never leave the device."><img src="assets/captionmeicon.png" alt="" width="120" height="120"><span>CaptionMe</span></a>
         <a class="dk" style="--i:5" href="#pefi" data-app="pefi" data-line="Personal finance that works offline."><img src="assets/pefiicon.png" alt="" width="120" height="120"><span>PeFi</span></a>
         <a class="dk" style="--i:6" href="#fastrecorder" data-app="fastrecorder" data-line="A voice note in one tap — from your wrist."><img src="assets/fastrecordericon.png" alt="" width="120" height="120"><span>FastRecorder</span></a>
@@ -468,14 +539,39 @@
   </header>
 
   <section class="sec" id="apps">
-    <div class="secHead rv"><h2>Shipped in 2026</h2><span class="eyebrow">Four launches · newest first</span></div>
+    <div class="secHead rv"><h2>Shipped in 2026</h2><span class="eyebrow">Four launches · latest update first</span></div>
+
+    <!-- NoSpoil -->
+    <article class="scene rv" id="nospoil" data-app="nospoil">
+      <div class="sceneText">
+        <div class="sceneTop">
+          <img class="ico" src="assets/nospoilicon.png" alt="" width="62" height="62">
+          <div class="sceneMeta"><b>01 / 07</b><span>Food &amp; Drink · v1.5.6 · Dec 2026</span></div>
+          <span class="tag dot">Updated</span>
+        </div>
+        <h3>NoSpoil</h3>
+        <p class="pitch">Stop throwing food away.</p>
+        <p class="desc">Scan groceries, get warned before they spoil, cook what expires first, and see what the waste actually costs. Real numbers, not estimates.</p>
+        <div class="demo" id="demoNoSpoil" aria-hidden="true">
+          <div class="life swap">🥛</div>
+          <div class="demoT"><div class="swap"><b>Whole Milk</b><span>Expires today</span></div><div class="bar"><i></i></div></div>
+        </div>
+        <ul class="chips"><li>Barcode + camera</li><li>Cook-first recipes</li><li>Money saved</li><li>Shopping list</li></ul>
+        <a class="cta" href="https://apps.apple.com/us/app/nospoil-food-expiry-tracker/id6761074308" target="_blank" rel="noopener">Get NoSpoil on the App Store <i>↗</i></a>
+      </div>
+      <div class="shots" data-shots><div class="fan">
+        <button class="shot p0" type="button" aria-label="NoSpoil screenshot: pantry"><img src="assets/shots/nospoil-1.webp" alt="NoSpoil: every expiry date in one place" width="540" height="1174" loading="lazy" decoding="async"></button>
+        <button class="shot p1" type="button" aria-label="NoSpoil screenshot: cook first"><img src="assets/shots/nospoil-2.webp" alt="NoSpoil: recipes for what expires soonest" width="540" height="1174" loading="lazy" decoding="async"></button>
+        <button class="shot p2" type="button" aria-label="NoSpoil screenshot: impact"><img src="assets/shots/nospoil-3.webp" alt="NoSpoil: track food used and money saved" width="540" height="1174" loading="lazy" decoding="async"></button>
+      </div></div>
+    </article>
 
     <!-- Vetto -->
     <article class="scene rv" id="vetto" data-app="vetto">
       <div class="sceneText">
         <div class="sceneTop">
           <img class="ico" src="assets/vettoicon.png" alt="" width="62" height="62">
-          <div class="sceneMeta"><b>01 / 07</b><span>Health &amp; Fitness · Dec 2026</span></div>
+          <div class="sceneMeta"><b>02 / 07</b><span>Health &amp; Fitness · v1.0 · Dec 2026</span></div>
           <span class="tag dot">New</span>
         </div>
         <h3>Vetto</h3>
@@ -496,13 +592,38 @@
       </div></div>
     </article>
 
+    <!-- RecMyStory -->
+    <article class="scene rv" id="recmystory" data-app="rec">
+      <div class="sceneText">
+        <div class="sceneTop">
+          <img class="ico" src="assets/recmystoryicon.png" alt="" width="62" height="62">
+          <div class="sceneMeta"><b>03 / 07</b><span>Lifestyle · v1.2 · Dec 2026</span></div>
+          <span class="tag dot">Live</span>
+        </div>
+        <h3>RecMyStory</h3>
+        <p class="pitch">Some stories deserve to be remembered.</p>
+        <p class="desc">Video interviews with the people who matter. Questions overlay the live camera one at a time and become chapter markers in the file. Fully on-device.</p>
+        <div class="demo" id="demoRec" aria-hidden="true">
+          <div class="rec"><i></i><span>00:15</span></div>
+          <div class="demoT"><b class="swap">What games did you play as a child?</b><div class="ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        </div>
+        <ul class="chips"><li>Hundreds of questions</li><li>Chapter markers</li><li>One shareable video</li><li>On-device</li></ul>
+        <a class="cta" href="https://apps.apple.com/us/app/recmystory/id6775870721" target="_blank" rel="noopener">Get RecMyStory on the App Store <i>↗</i></a>
+      </div>
+      <div class="shots" data-shots><div class="fan">
+        <button class="shot p0" type="button" aria-label="RecMyStory screenshot: recording"><img src="assets/shots/rec-1.webp" alt="RecMyStory: a question overlaid on the live camera" width="540" height="1174" loading="lazy" decoding="async"></button>
+        <button class="shot p1" type="button" aria-label="RecMyStory screenshot: takes"><img src="assets/shots/rec-2.webp" alt="RecMyStory: every take matched to its question" width="540" height="1174" loading="lazy" decoding="async"></button>
+        <button class="shot p2" type="button" aria-label="RecMyStory screenshot: question library"><img src="assets/shots/rec-3.webp" alt="RecMyStory: hundreds of questions to choose from" width="540" height="1174" loading="lazy" decoding="async"></button>
+      </div></div>
+    </article>
+
     <!-- Ur -->
     <article class="scene rv" id="ur" data-app="ur">
       <div class="stage3d" id="urStage" hidden><div class="view"><span class="eyebrow hint" aria-hidden="true">Drag to turn · tap to roll</span></div></div>
       <div class="sceneText">
         <div class="sceneTop">
           <img class="ico" src="assets/uricon.png" alt="" width="62" height="62">
-          <div class="sceneMeta"><b>02 / 07</b><span>Board game · Oct 2026</span></div>
+          <div class="sceneMeta"><b>04 / 07</b><span>Board game · v1.0 · Oct 2026</span></div>
           <span class="tag dot">Live</span>
         </div>
         <h3>Ur: Game of Kings</h3>
@@ -525,56 +646,6 @@
         <button class="shot p0" type="button" aria-label="Ur screenshot: the board"><img src="assets/shots/ur-1.webp" alt="Ur: Game of Kings — the board mid-game" width="540" height="1174" loading="lazy" decoding="async"></button>
         <button class="shot p1" type="button" aria-label="Ur screenshot: choose your opponent"><img src="assets/shots/ur-2.webp" alt="Ur: choose your opponent — Scribe, Priest or King" width="540" height="1174" loading="lazy" decoding="async"></button>
         <button class="shot p2" type="button" aria-label="Ur screenshot: how to play"><img src="assets/shots/ur-3.webp" alt="Ur: illustrated rules" width="540" height="1174" loading="lazy" decoding="async"></button>
-      </div></div>
-    </article>
-
-    <!-- RecMyStory -->
-    <article class="scene rv" id="recmystory" data-app="rec">
-      <div class="sceneText">
-        <div class="sceneTop">
-          <img class="ico" src="assets/recmystoryicon.png" alt="" width="62" height="62">
-          <div class="sceneMeta"><b>03 / 07</b><span>Lifestyle · Aug 2026</span></div>
-          <span class="tag dot">Live</span>
-        </div>
-        <h3>RecMyStory</h3>
-        <p class="pitch">Some stories deserve to be remembered.</p>
-        <p class="desc">Video interviews with the people who matter. Questions overlay the live camera one at a time and become chapter markers in the file. Fully on-device.</p>
-        <div class="demo" id="demoRec" aria-hidden="true">
-          <div class="rec"><i></i><span>00:15</span></div>
-          <div class="demoT"><b class="swap">What games did you play as a child?</b><div class="ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-        </div>
-        <ul class="chips"><li>Hundreds of questions</li><li>Chapter markers</li><li>One shareable video</li><li>On-device</li></ul>
-        <a class="cta" href="https://apps.apple.com/us/app/recmystory/id6775870721" target="_blank" rel="noopener">Get RecMyStory on the App Store <i>↗</i></a>
-      </div>
-      <div class="shots" data-shots><div class="fan">
-        <button class="shot p0" type="button" aria-label="RecMyStory screenshot: recording"><img src="assets/shots/rec-1.webp" alt="RecMyStory: a question overlaid on the live camera" width="540" height="1174" loading="lazy" decoding="async"></button>
-        <button class="shot p1" type="button" aria-label="RecMyStory screenshot: takes"><img src="assets/shots/rec-2.webp" alt="RecMyStory: every take matched to its question" width="540" height="1174" loading="lazy" decoding="async"></button>
-        <button class="shot p2" type="button" aria-label="RecMyStory screenshot: question library"><img src="assets/shots/rec-3.webp" alt="RecMyStory: hundreds of questions to choose from" width="540" height="1174" loading="lazy" decoding="async"></button>
-      </div></div>
-    </article>
-
-    <!-- NoSpoil -->
-    <article class="scene rv" id="nospoil" data-app="nospoil">
-      <div class="sceneText">
-        <div class="sceneTop">
-          <img class="ico" src="assets/nospoilicon.png" alt="" width="62" height="62">
-          <div class="sceneMeta"><b>04 / 07</b><span>Food &amp; Drink · Apr 2026</span></div>
-          <span class="tag dot">Live</span>
-        </div>
-        <h3>NoSpoil</h3>
-        <p class="pitch">Stop throwing food away.</p>
-        <p class="desc">Scan groceries, get warned before they spoil, cook what expires first, and see what the waste actually costs. Real numbers, not estimates.</p>
-        <div class="demo" id="demoNoSpoil" aria-hidden="true">
-          <div class="life swap">🥛</div>
-          <div class="demoT"><div class="swap"><b>Whole Milk</b><span>Expires today</span></div><div class="bar"><i></i></div></div>
-        </div>
-        <ul class="chips"><li>Barcode + camera</li><li>Cook-first recipes</li><li>Money saved</li><li>Shopping list</li></ul>
-        <a class="cta" href="https://apps.apple.com/us/app/nospoil-food-expiry-tracker/id6761074308" target="_blank" rel="noopener">Get NoSpoil on the App Store <i>↗</i></a>
-      </div>
-      <div class="shots" data-shots><div class="fan">
-        <button class="shot p0" type="button" aria-label="NoSpoil screenshot: pantry"><img src="assets/shots/nospoil-1.webp" alt="NoSpoil: every expiry date in one place" width="540" height="1174" loading="lazy" decoding="async"></button>
-        <button class="shot p1" type="button" aria-label="NoSpoil screenshot: cook first"><img src="assets/shots/nospoil-2.webp" alt="NoSpoil: recipes for what expires soonest" width="540" height="1174" loading="lazy" decoding="async"></button>
-        <button class="shot p2" type="button" aria-label="NoSpoil screenshot: impact"><img src="assets/shots/nospoil-3.webp" alt="NoSpoil: track food used and money saved" width="540" height="1174" loading="lazy" decoding="async"></button>
       </div></div>
     </article>
   </section>

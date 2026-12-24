@@ -6,13 +6,13 @@
 
 ## Projects
 
-- **Vetto** — *Live* — Food scanner: scan a barcode and get one clear 0–100 health verdict. Allergen alerts first, no subscription. [App Store](https://apps.apple.com/us/app/vetto-food-scanner-checker/id6829157188)
-- **Ur: Game of Kings** — *Live* — The 4,500-year-old Royal Game of Ur, rebuilt for iPhone. Three opponents, hot seat, fully offline. [App Store](https://apps.apple.com/us/app/ur-game-of-kings/id6808018011)
 - **NoSpoil** — *Live* — Food expiry tracker: scan groceries, get reminders before they spoil, and save real money. [App Store](https://apps.apple.com/us/app/nospoil-food-expiry-tracker/id6761074308)
+- **Vetto** — *Live* — Food scanner: scan a barcode and get one clear 0–100 health verdict. Allergen alerts first, no subscription. [App Store](https://apps.apple.com/us/app/vetto-food-scanner-checker/id6829157188)
+- **RecMyStory** — *Live* — Record video interviews with loved ones: questions overlay the live camera and become chapter markers. Fully on-device. [App Store](https://apps.apple.com/us/app/recmystory/id6775870721)
+- **Ur: Game of Kings** — *Live* — The 4,500-year-old Royal Game of Ur, rebuilt for iPhone. Three opponents, hot seat, fully offline. [App Store](https://apps.apple.com/us/app/ur-game-of-kings/id6808018011)
 - **CaptionMe** — *Live* — On-device automatic subtitles for video; add and style captions in a few taps. [App Store](https://apps.apple.com/us/app/captionme-automatic-subtitles/id1590848394)
 - **PeFi** — *Live* — Offline-first personal finance manager with private iCloud sync. [App Store](https://apps.apple.com/us/app/pefi/id1568881718)
 - **FastRecorder** — *Live* — The fastest way to capture a voice note; start recording right from your Apple Watch. [App Store](https://apps.apple.com/us/app/fastrecorder-audio-recording/id1070536572)
-- **RecMyStory** — *Live* — Record video interviews with loved ones: questions overlay the live camera and become chapter markers. Fully on-device. [App Store](https://apps.apple.com/us/app/recmystory/id6775870721)
 
 ## What I build with
 
