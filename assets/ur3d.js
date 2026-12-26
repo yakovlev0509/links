@@ -247,7 +247,7 @@ export function mount(stage, opts) {
     }
     pos = to;
     if (pos === 15) {
-      note('Piece home — ' + homed + ' of 7');
+      note('Piece home, ' + homed + ' of 7');
       pos = 0; active--; bringBackDarks();
       if (active < 0) {
         await wait(ms(700));
@@ -259,10 +259,10 @@ export function mount(stage, opts) {
     var at = PATH[pos - 1], k = at[0] + ',' + at[1];
     var hit = darks.filter(function (d) { return d.userData.on && d.userData.spot && d.userData.spot[0] === at[0] && d.userData.spot[1] === at[1]; })[0];
     if (hit) {
-      hit.userData.on = false; note('Captured — the dark piece starts over');
+      hit.userData.on = false; note('Captured: the dark piece starts over');
       hop(hit, new Vector3(2.2, GROUND + hit.userData.n * PIECE_H, -2.15), 560, 1.6);
     }
-    if (glow[k]) { pulse(glow[k]); note('Rosette — safe square, roll again'); }
+    if (glow[k]) { pulse(glow[k]); note('Rosette: safe square, roll again'); }
   }
   function onRoll(e) {
     var d = e.detail;

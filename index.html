@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Artem Yakovlev — Indie iOS Developer</title>
-<meta name="description" content="Artem Yakovlev — co-founder and CEO at Sky-High, indie developer. Twelve years building mobile apps. Seven apps live on the App Store, four of them shipped in 2026." />
+<title>Artem Yakovlev · Indie iOS Developer</title>
+<meta name="description" content="Artem Yakovlev, co-founder and CEO at Sky-High, indie developer. Twelve years building mobile apps. Seven apps live on the App Store, four of them shipped in 2026." />
 <meta name="author" content="Artem Yakovlev" />
 <meta name="theme-color" content="#0A0B0D" />
 <link rel="canonical" href="https://yakovlev0509.github.io/links/" />
 
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://yakovlev0509.github.io/links/" />
-<meta property="og:title" content="Artem Yakovlev — Indie iOS Developer" />
+<meta property="og:title" content="Artem Yakovlev · Indie iOS Developer" />
 <meta property="og:description" content="Twelve years building mobile apps. Seven apps live on the App Store." />
 <meta property="og:image" content="https://yakovlev0509.github.io/links/assets/og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Artem Yakovlev — Indie iOS Developer" />
+<meta name="twitter:title" content="Artem Yakovlev · Indie iOS Developer" />
 <meta name="twitter:description" content="Twelve years building mobile apps. Seven apps live on the App Store." />
 <meta name="twitter:image" content="https://yakovlev0509.github.io/links/assets/og.jpg" />
 
@@ -125,7 +125,12 @@
 
   /* Hero */
   .hero { padding: 40px 0 0; }
-  .hero > .eyebrow { display: block; margin-bottom: 24px; }
+  .tagline { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px 40px; margin-bottom: 26px; line-height: 1.5; }
+  .tagline p { margin: 0; }
+  .tagline p > * { display: block; }
+  .tagline b { font-size: 1.22rem; font-weight: 500; }
+  .tagline .eyebrow { margin-top: 6px; color: var(--amb); }
+  .tagline p + p { color: var(--dim); font-size: .97rem; }
   .name {
     font-family: var(--font-d); font-variation-settings: 'wdth' 112, 'wght' 660;
     font-size: clamp(3rem, 11.4vw, 8.4rem); line-height: .86; letter-spacing: -.04em;
@@ -436,6 +441,8 @@
     .wrap { padding: 0 18px 70px; } .topIn { padding: 12px 18px; }
     .nav { gap: 16px; }
     .hero { padding-top: 34px; }
+    .tagline { flex-direction: column; align-items: flex-start; }
+    .tagline .eyebrow { letter-spacing: .08em; }
     .heroGrid { gap: 20px 18px; align-items: start; }
     .portrait { width: 76px; height: 76px; }
     .stats { gap: 22px; } .stats b { font-size: 1.9rem; }
@@ -496,14 +503,17 @@
 <div class="wrap">
 
   <header class="hero">
-    <span class="eyebrow fade" style="--d:.1s">Independent iOS developer · Shipping since 2014</span>
+    <div class="tagline fade" style="--d:.1s">
+      <p><b>Turning ideas into digital products.</b><span class="eyebrow">Mobile Apps • SaaS • Backend • AI</span></p>
+      <p><span>12+ years in software engineering.</span><span>Building my own products and yours.</span></p>
+    </div>
     <h1 class="name"><span><i>Artem</i></span><span><i>Yakovlev</i></span></h1>
 
     <div class="heroGrid">
       <img class="portrait fade" style="--d:.45s" src="assets/portrait.jpg" alt="Artem Yakovlev" width="112" height="112" />
       <div class="lede fade" style="--d:.5s">
         <p class="roleline">Co-founder &amp; CEO at Sky-High. Indie developer. <em>AI enthusiast.</em></p>
-        <p class="bio">Twelve years building mobile apps — at an agency and on my own. I share what actually works: shipping solo, on-device architecture, and the unglamorous parts of building.</p>
+        <p class="bio">Twelve years building mobile apps, both at an agency and on my own. I share what actually works: shipping solo, on-device architecture, and the unglamorous parts of building.</p>
       </div>
       <ul class="stats fade" style="--d:.6s">
         <li><b data-count="12">12</b><span>Years in mobile</span></li>
@@ -524,7 +534,7 @@
     </div>
 
     <div class="dockWrap">
-      <p class="dockLine fade" style="--d:.7s" id="dockLine"><b>Seven</b> apps live on the App Store — products are proof.</p>
+      <p class="dockLine fade" style="--d:.7s" id="dockLine"><b>Seven</b> apps live on the App Store. Products are proof.</p>
       <nav class="dock" id="dock" aria-label="Apps">
         <a class="dk" style="--i:0" href="#nospoil" data-app="nospoil" data-line="Stop throwing food away."><img src="assets/nospoilicon.png" alt="" width="120" height="120"><span>NoSpoil</span></a>
         <a class="dk" style="--i:1" href="#vetto" data-app="vetto" data-line="Scan it. Know if it’s healthy."><img src="assets/vettoicon.png" alt="" width="120" height="120"><span>Vetto</span></a>
@@ -532,7 +542,7 @@
         <a class="dk" style="--i:3" href="#ur" data-app="ur" data-line="A 4,500-year-old board game, rebuilt for your phone."><img src="assets/uricon.png" alt="" width="120" height="120"><span>Ur</span></a>
         <a class="dk" style="--i:4" href="#captionme" data-app="captionme" data-line="Automatic subtitles that never leave the device."><img src="assets/captionmeicon.png" alt="" width="120" height="120"><span>CaptionMe</span></a>
         <a class="dk" style="--i:5" href="#pefi" data-app="pefi" data-line="Personal finance that works offline."><img src="assets/pefiicon.png" alt="" width="120" height="120"><span>PeFi</span></a>
-        <a class="dk" style="--i:6" href="#fastrecorder" data-app="fastrecorder" data-line="A voice note in one tap — from your wrist."><img src="assets/fastrecordericon.png" alt="" width="120" height="120"><span>FastRecorder</span></a>
+        <a class="dk" style="--i:6" href="#fastrecorder" data-app="fastrecorder" data-line="A voice note in one tap, right from your wrist."><img src="assets/fastrecordericon.png" alt="" width="120" height="120"><span>FastRecorder</span></a>
       </nav>
       <div><a class="scrollCue fade" style="--d:1.3s" href="#apps">Take the tour <i>↓</i></a></div>
     </div>
@@ -576,17 +586,17 @@
         </div>
         <h3>Vetto</h3>
         <p class="pitch">Scan it. Know if it’s healthy.</p>
-        <p class="desc">Point the camera at a barcode and get one clear 0–100 verdict built from nutrition, processing level and additives. Sugar shown as actual cubes. Allergen alerts come first. No account, no subscription.</p>
+        <p class="desc">Point the camera at a barcode and get one clear 0-100 verdict built from nutrition, processing level and additives. Sugar shown as actual cubes. Allergen alerts come first. No account, no subscription.</p>
         <div class="demo" id="demoVetto" aria-hidden="true">
           <div class="ring"><svg viewBox="0 0 50 50"><circle class="trk" cx="25" cy="25" r="20"/><circle class="arc" cx="25" cy="25" r="20"/></svg><b>0</b></div>
           <div class="demoT swap"><b>Crunchy Oat &amp; Spelt Flakes</b><span>Great choice</span></div>
           <div class="cubes"><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </div>
-        <ul class="chips"><li>0–100 score</li><li>14 allergens</li><li>Child mode</li><li>Pay once, keep forever</li></ul>
+        <ul class="chips"><li>0-100 score</li><li>14 allergens</li><li>Child mode</li><li>Pay once, keep forever</li></ul>
         <a class="cta" href="https://apps.apple.com/us/app/vetto-food-scanner-checker/id6829157188" target="_blank" rel="noopener">Get Vetto on the App Store <i>↗</i></a>
       </div>
       <div class="shots" data-shots><div class="fan">
-        <button class="shot p0" type="button" aria-label="Vetto screenshot: the verdict"><img src="assets/shots/vetto-1.webp" alt="Vetto: a clear 0–100 score for any food" width="540" height="1174" loading="lazy" decoding="async"></button>
+        <button class="shot p0" type="button" aria-label="Vetto screenshot: the verdict"><img src="assets/shots/vetto-1.webp" alt="Vetto: a clear 0-100 score for any food" width="540" height="1174" loading="lazy" decoding="async"></button>
         <button class="shot p1" type="button" aria-label="Vetto screenshot: sugar shown as cubes"><img src="assets/shots/vetto-2.webp" alt="Vetto: sugar, salt and processing at a glance" width="540" height="1174" loading="lazy" decoding="async"></button>
         <button class="shot p2" type="button" aria-label="Vetto screenshot: allergen alerts"><img src="assets/shots/vetto-3.webp" alt="Vetto: allergen alerts come first" width="540" height="1174" loading="lazy" decoding="async"></button>
       </div></div>
@@ -643,8 +653,8 @@
         <a class="cta" href="https://apps.apple.com/us/app/ur-game-of-kings/id6808018011" target="_blank" rel="noopener">Play Ur on the App Store <i>↗</i></a>
       </div>
       <div class="shots" data-shots><div class="fan">
-        <button class="shot p0" type="button" aria-label="Ur screenshot: the board"><img src="assets/shots/ur-1.webp" alt="Ur: Game of Kings — the board mid-game" width="540" height="1174" loading="lazy" decoding="async"></button>
-        <button class="shot p1" type="button" aria-label="Ur screenshot: choose your opponent"><img src="assets/shots/ur-2.webp" alt="Ur: choose your opponent — Scribe, Priest or King" width="540" height="1174" loading="lazy" decoding="async"></button>
+        <button class="shot p0" type="button" aria-label="Ur screenshot: the board"><img src="assets/shots/ur-1.webp" alt="Ur: Game of Kings, the board mid-game" width="540" height="1174" loading="lazy" decoding="async"></button>
+        <button class="shot p1" type="button" aria-label="Ur screenshot: choose your opponent"><img src="assets/shots/ur-2.webp" alt="Ur: choose your opponent: Scribe, Priest or King" width="540" height="1174" loading="lazy" decoding="async"></button>
         <button class="shot p2" type="button" aria-label="Ur screenshot: how to play"><img src="assets/shots/ur-3.webp" alt="Ur: illustrated rules" width="540" height="1174" loading="lazy" decoding="async"></button>
       </div></div>
     </article>
@@ -659,7 +669,7 @@
           <div class="sceneMeta"><b>05 / 07</b><span>Photo &amp; Video · 2021</span></div>
         </div>
         <h3>CaptionMe</h3>
-        <p>Automatic subtitles that never leave the device. Style them, merge them, export — in a few taps.</p>
+        <p>Automatic subtitles that never leave the device. Style them, merge them and export in a few taps.</p>
         <div class="demo" aria-hidden="true"><div class="cap" id="demoCap">Few taps. Ready video.</div></div>
         <span class="go">App Store ↗</span>
       </a>
@@ -682,7 +692,7 @@
           <span class="tag">4.6 ★</span>
         </div>
         <h3>FastRecorder</h3>
-        <p>A voice note in one tap — started from your wrist. Ten years on the store and still the fastest way to catch a thought.</p>
+        <p>A voice note in one tap, started from your wrist. Ten years on the store and still the fastest way to catch a thought.</p>
         <div class="demo" aria-hidden="true"><div class="wave" id="demoWave"></div></div>
         <span class="go">App Store ↗</span>
       </a>
@@ -706,16 +716,16 @@
     <div class="secHead"><h2>How I work</h2><span class="eyebrow">Tools &amp; off-hours</span></div>
     <div class="cols">
       <ul class="lst">
-        <li><b>Swift / SwiftUI</b> — native, day to day</li>
-        <li><b>iOS &amp; Android</b> — twelve years of both</li>
-        <li><b>Flutter</b> — when cross-platform earns it</li>
-        <li><b>Backend &amp; web</b> — solo means full stack</li>
+        <li><b>Swift / SwiftUI:</b> native, day to day</li>
+        <li><b>iOS &amp; Android:</b> twelve years of both</li>
+        <li><b>Flutter:</b> when cross-platform earns it</li>
+        <li><b>Backend &amp; web:</b> solo means full stack</li>
       </ul>
       <ul class="lst">
-        <li><b>On-device first</b> — architecture, not a feature</li>
-        <li><b>Hardware &amp; DIY</b> — Arduino, Raspberry Pi, 3D printing</li>
-        <li><b>Brazilian jiu-jitsu</b> — competing, with the medals to show</li>
-        <li><b>Classic VWs</b> — 1980s and 90s, hands dirty</li>
+        <li><b>On-device first:</b> architecture, not a feature</li>
+        <li><b>Hardware &amp; DIY:</b> Arduino, Raspberry Pi, 3D printing</li>
+        <li><b>Brazilian jiu-jitsu:</b> competing, with the medals to show</li>
+        <li><b>Classic VWs:</b> 1980s and 90s, hands dirty</li>
       </ul>
     </div>
   </section>
@@ -812,7 +822,7 @@
   items.forEach(function (it) {
     function show() {
       var name = $('span', it).textContent;
-      line.innerHTML = '<b></b> — <em></em>';
+      line.innerHTML = '<b></b> · <em></em>';
       line.firstChild.textContent = name === 'Ur' ? 'Ur: Game of Kings' : name;
       line.lastChild.textContent = it.getAttribute('data-line');
       held = it; ambFor(it);
@@ -891,7 +901,7 @@
     $$('svg', dice).forEach(function (d) { d.classList.remove('up'); });
     setTimeout(function () {
       $$('svg', dice).forEach(function (d, k) { d.classList.toggle('up', ups[k]); });
-      var say = ['No move — the turn passes', 'Move one square', 'Move two squares', 'Move three squares', 'Four! Move four squares'][sum];
+      var say = ['No move, the turn passes', 'Move one square', 'Move two squares', 'Move three squares', 'Four! Move four squares'][sum];
       swap(txt, function () { $('b', txt).textContent = 'You rolled ' + sum; $('span', txt).textContent = say; });
       setTimeout(function () { rolling = false; }, has3d && !calm ? sum * 200 + 520 : 0);
     }, calm ? 0 : has3d ? 1380 : 620);

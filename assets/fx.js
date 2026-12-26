@@ -258,7 +258,7 @@ if (!calm) {
       saved += d.price; resc++;
       fly($('.em', b), panIco, { ms: 640, lift: 70, scale: 0.7, spin: 220, fade: false }, function () {
         animate(panIco, { scale: [1.35, 1], duration: 600, ease: spring({ bounce: 0.6, duration: 360 }), onComplete: function () { clear([panIco], ['transform']); } });
-        panB.textContent = d.name + ' — used in time'; panS.textContent = '$' + d.price.toFixed(2) + ' not thrown away';
+        panB.textContent = d.name + ', used in time'; panS.textContent = '$' + d.price.toFixed(2) + ' not thrown away';
         nR.textContent = resc;
         tw(700, function (t) { nS.textContent = '$' + (from + (saved - from) * t).toFixed(2); }, 'outExpo');
       });
@@ -267,7 +267,7 @@ if (!calm) {
     }
     function spoil(b) {
       b._gone = true; waste++; nW.textContent = waste; nW.classList.add('bad');
-      panB.textContent = b._d.name + ' — spoiled'; panS.textContent = '$' + b._d.price.toFixed(2) + ' in the bin';
+      panB.textContent = b._d.name + ', spoiled'; panS.textContent = '$' + b._d.price.toFixed(2) + ' in the bin';
       animate(b, { translateY: 34, rotate: 10, opacity: 0, duration: 620, ease: 'inQuad', onComplete: function () { restock(b); } });
     }
     function tick() {
